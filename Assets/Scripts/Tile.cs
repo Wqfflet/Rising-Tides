@@ -14,6 +14,8 @@ public class Tile : MonoBehaviour
     public Vector2Int gridPosition;
     public bool hasShip = false;
 
+    public Ship assignedShip;
+
     public void setPos(Vector2Int pos) 
     {
         gridPosition = pos;
@@ -23,9 +25,15 @@ public class Tile : MonoBehaviour
     spriteRenderer = GetComponent<SpriteRenderer>();
     spriteRenderer.color = color;
 }
-    public void HighlightTile()
+    public void highlightTile()
     {
-    spriteRenderer.color = color3;
+        spriteRenderer.color = color3;
+    }
+
+    public void setShipColor(Color color)
+    {
+        color3 = color;
+        spriteRenderer.color = color3;
     }
     
     private void OnMouseEnter()
@@ -45,6 +53,12 @@ public class Tile : MonoBehaviour
 
     private void OnMouseDown()
     {
-        
+        if (hasShip && assignedShip != null)
+        {
+            Debug.Log($"Ship: {assignedShip.shipName} | HP: {assignedShip.currHealth}/{assignedShip.maxHealth} | Defense: {assignedShip.defense} | Strength: {assignedShip.strength} | Attack Speed: {assignedShip.attackSpeed} |");
+        } else
+        {
+            Debug.Log("No Ship Found");
+        }
     }
 }

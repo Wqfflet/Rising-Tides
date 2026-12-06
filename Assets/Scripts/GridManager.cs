@@ -105,6 +105,15 @@ public class GridManager : MonoBehaviour
         { twoWide, twoTall, threeWide, threeTall, 
         fourWide, fourTall, fiveWide, fiveTall };
 
+        string[] shipNames = {"Assault", "Juggernaut", "Support", "Frontliner", "Skirmisher", "Recon", "Controller", "Parasitic", "Specialist"};
+        Color[] shipColors = {Color.red, Color.magenta, Color.green, Color.yellow, Color.blue, Color.violet, Color.white, Color.purple, Color.black};
+        float[] shipMaxHPs = {25f, 60f, 25f, 30f, 40f, 35f, 35f, 45f, 35f};
+        float[] shipDefs = {6f, 18f, 8f, 12f, 7f, 6f, 4f, 5f, 6f};
+        float[] shipStrs = {18f, 8f, 5f, 15f, 10f, 6f, 7f, 6f, 9f};
+        float[] shipAttSpds = {1f, 0.8f, 1.2f, 1.4f, 2.0f, 2.5f, 1.1f, 3.0f, 1.2f};
+
+        int specialistInt = Random.Range(0, 3);
+        float[] specialistBoost = {15f, 4f, 6f, 0.8f};
 
         while (ships < maxShips && tries < maxTries)
         {
@@ -154,9 +163,44 @@ public class GridManager : MonoBehaviour
 
             if (validSpawn == true)
             {
+                
+                int randInt = Random.Range(0, shipNames.Length);
+
+                string shipName = shipNames[randInt];
+                Color shipColor = shipColors[randInt];
+                float shipMaxHP = shipMaxHPs[randInt];
+                float shipDef = shipDefs[randInt];
+                float shipStr = shipStrs[randInt];
+                float shipAttSpd = shipAttSpds[randInt];
+
+                GameObject shipGO = new GameObject($"Ship_{ships}");
+                Ship ship = shipGO.AddComponent<Ship>();
+
+                if (randInt == 8)
+                {
+                    if (specialistInt == 0)
+                    {
+                        shipMaxHP = shipMaxHP + specialistBoost[0];
+                    } 
+                    else if (specialistInt == 1)
+                    {
+                        shipDef = shipDef + specialistBoost[1];
+                    }
+                    else if (specialistInt == 2)
+                    {
+                        shipStr = shipStr + specialistBoost[2];
+                    }
+                    else if (specialistInt == 3)
+                    {
+                        shipAttSpd = shipAttSpd + specialistBoost[3];
+                    }
+                }
+
+                ship.CreateShip(shipName, shipMaxHP, shipMaxHP, shipDef, shipStr, shipAttSpd, shipColor, tempTiles);
+                
                 foreach (Tile tile in tempTiles)
                 {
-                    tile.HighlightTile();
+                    tile.highlightTile();
                     computerTiles.Add(tile);
                 }
                 ships++;
