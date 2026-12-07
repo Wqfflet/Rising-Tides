@@ -55,7 +55,7 @@ public class Tile : MonoBehaviour
     {
         if (hasShip && assignedShip != null)
         {
-            Debug.Log($"Ship: {assignedShip.shipName} | HP: {assignedShip.currHealth}/{assignedShip.maxHealth} | Defense: {assignedShip.defense} | Strength: {assignedShip.strength} | Attack Speed: {assignedShip.attackSpeed} |");
+            Debug.Log($"Ship {assignedShip.id + 1}: {assignedShip.shipName} | HP: {assignedShip.currHealth}/{assignedShip.maxHealth} | Defense: {assignedShip.defense} | Strength: {assignedShip.strength} | Attack Speed: {assignedShip.attackSpeed} |");
         } else
         {
             Debug.Log("No Ship Found");

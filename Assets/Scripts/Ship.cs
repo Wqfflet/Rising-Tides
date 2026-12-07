@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Ship : MonoBehaviour
 {
+    public int id;
     public string shipName;
     public float maxHealth;
     public float currHealth;
@@ -14,8 +15,9 @@ public class Ship : MonoBehaviour
 
     public List<Tile> tiles = new List<Tile>();
 
-    public void CreateShip(string shipName, float maxHealth, float currHealth, float defense, float strength, float attackSpeed, Color shipColor, List<Tile> tiles)
+    public void CreateShip(int id, string shipName, float maxHealth, float currHealth, float defense, float strength, float attackSpeed, Color shipColor, List<Tile> tiles)
     {
+        this.id = id;
         this.shipName = shipName;
         this.maxHealth = maxHealth;
         this.currHealth = currHealth;

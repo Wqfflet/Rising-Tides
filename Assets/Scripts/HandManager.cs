@@ -25,6 +25,7 @@ public class HandManager : MonoBehaviour
             DiscardCard();
         }
     }
+
     private void DrawCard() {
         if (handCards.Count >= maxHandSize) return;
 
@@ -44,6 +45,7 @@ public class HandManager : MonoBehaviour
         }
     }
     private void UpdateCardPositions() {
+    
         if (handCards.Count == 0) return;
         float cardSpacing = 1f / maxHandSize; 
         float firstCardPosition = 0.5f - (handCards.Count - 1) * cardSpacing / 2;
@@ -60,7 +62,11 @@ public class HandManager : MonoBehaviour
             Quaternion rotation = Quaternion.LookRotation(splineUp, Vector3.Cross(splineForward, splineUp)).normalized;
             handCards[i].transform.DOKill();
             handCards[i].transform.DOMove(splinePosition, 0.5f);
-            handCards[i].transform.DOLocalRotateQuaternion(rotation, 0.5f); 
+            handCards[i].transform.DOLocalRotateQuaternion(rotation, 0.5f);
+            if (handCards[i] != null)
+            {
+                handCards[i].GetComponent<Card>()?.FlipCard();
+            }
         }
     }
 }

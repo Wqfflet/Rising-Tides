@@ -196,7 +196,7 @@ public class GridManager : MonoBehaviour
                     }
                 }
 
-                ship.CreateShip(shipName, shipMaxHP, shipMaxHP, shipDef, shipStr, shipAttSpd, shipColor, tempTiles);
+                ship.CreateShip(ships, shipName, shipMaxHP, shipMaxHP, shipDef, shipStr, shipAttSpd, shipColor, tempTiles);
                 
                 foreach (Tile tile in tempTiles)
                 {
