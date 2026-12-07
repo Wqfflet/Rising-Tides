@@ -5,6 +5,8 @@ public class Card : MonoBehaviour
 {
     public void FlipCard()
     {
-        transform.DORotate(new Vector3(0f, 180f, 0f), 0.5f);
+        Vector3 cardRotation = transform.localEulerAngles;
+        cardRotation.y += 180f;
+        transform.DORotate(cardRotation, 0.5f);
     }
 }
